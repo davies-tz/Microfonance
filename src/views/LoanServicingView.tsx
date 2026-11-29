@@ -19,7 +19,7 @@ import { Loan, LoanInstallment } from '../types';
 import { formatTZS } from '../engines/interestEngine';
 
 export const LoanServicingView: React.FC = () => {
-  const { loans, branches, currentBranchId, processRepayment } = useMfi();
+  const { loans, branches, currentBranchId, processRepayment, language } = useMfi();
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedLoan, setSelectedLoan] = useState<Loan | null>(null);
@@ -107,7 +107,7 @@ export const LoanServicingView: React.FC = () => {
 
       {/* Loans Table */}
       <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
-        <div className="overflow-x-auto">
+        <div className="imara-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={language === 'sw' ? 'Jedwali linaloweza kusogezwa' : 'Scrollable table'}>
           <table className="w-full text-left text-xs text-slate-300">
             <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
               <tr>
@@ -196,7 +196,7 @@ export const LoanServicingView: React.FC = () => {
 
       {/* Loan Schedule & Detail Modal */}
       {selectedLoan && !showPayModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="imara-dialog fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 shadow-2xl">
             <div className="flex items-start justify-between border-b border-slate-800 pb-4">
               <div>
@@ -336,7 +336,7 @@ export const LoanServicingView: React.FC = () => {
 
       {/* Process Payment Intake Modal */}
       {showPayModal && selectedLoan && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="imara-dialog fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>

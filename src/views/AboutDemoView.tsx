@@ -760,7 +760,7 @@ export const AboutDemoView: React.FC<AboutDemoViewProps> = ({ onGoToLogin, onExp
               )}
 
               {activeDemoTab === 'repayment' && (
-                <div className="overflow-x-auto">
+                <div className="imara-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={language === 'sw' ? 'Jedwali linaloweza kusogezwa' : 'Scrollable table'}>
                   <table className="w-full text-left text-xs text-slate-300">
                     <thead className="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase font-semibold">
                       <tr>

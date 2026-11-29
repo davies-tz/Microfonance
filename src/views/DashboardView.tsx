@@ -391,7 +391,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
         {recentPayments.length === 0 ? (
           <p className="text-center py-6 text-xs text-slate-500">{t.noRecordsFound}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="imara-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={language === 'sw' ? 'Jedwali linaloweza kusogezwa' : 'Scrollable table'}>
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-800 text-slate-400 font-semibold">

@@ -205,23 +205,23 @@ export const CustomersView: React.FC = () => {
 
       {/* Customer Directory Table */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
-              <tr>
-                <th className="py-3 px-4">Customer ID</th>
-                <th className="py-3 px-4">{language === 'sw' ? 'Jina Kamili' : 'Full Name'}</th>
-                <th className="py-3 px-4">{t.phoneNumber}</th>
-                <th className="py-3 px-4">{t.nidaNumber}</th>
-                <th className="py-3 px-4">KYC Status</th>
-                <th className="py-3 px-4">{t.businessType}</th>
-                <th className="py-3 px-4 text-right">{t.actions}</th>
+        <div className="imara-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={language === 'sw' ? 'Jedwali linaloweza kusogezwa' : 'Scrollable table'}>
+          <table role="table" className="imara-record-table w-full text-left text-xs text-slate-300">
+            <thead role="rowgroup" className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <tr role="row">
+                <th role="columnheader" scope="col" className="py-3 px-4">Customer ID</th>
+                <th role="columnheader" scope="col" className="py-3 px-4">{language === 'sw' ? 'Jina Kamili' : 'Full Name'}</th>
+                <th role="columnheader" scope="col" className="py-3 px-4">{t.phoneNumber}</th>
+                <th role="columnheader" scope="col" className="py-3 px-4">{t.nidaNumber}</th>
+                <th role="columnheader" scope="col" className="py-3 px-4">KYC Status</th>
+                <th role="columnheader" scope="col" className="py-3 px-4">{t.businessType}</th>
+                <th role="columnheader" scope="col" className="py-3 px-4 text-right">{t.actions}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80">
+            <tbody role="rowgroup" className="divide-y divide-slate-800/80">
               {filteredCustomers.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-500">
+                <tr role="row">
+                  <td role="cell" colSpan={7} className="py-8 text-center text-slate-500">
                     {t.noRecordsFound}
                   </td>
                 </tr>
@@ -233,13 +233,13 @@ export const CustomersView: React.FC = () => {
                   );
 
                   return (
-                    <tr
+                    <tr role="row"
                       key={cust.id}
                       className="hover:bg-slate-800/50 transition-colors cursor-pointer"
                       onClick={() => setSelectedCustomer(cust)}
                     >
-                      <td className="py-3 px-4 font-mono font-bold text-emerald-400">{cust.customerNumber}</td>
-                      <td className="py-3 px-4">
+                      <td role="cell" data-label={language === 'sw' ? 'Namba ya mteja' : 'Customer ID'} className="py-3 px-4 font-mono font-bold text-emerald-400">{cust.customerNumber}</td>
+                      <td role="cell" data-label={language === 'sw' ? 'Jina kamili' : 'Full name'} className="py-3 px-4">
                         <div className="font-semibold text-white">
                           {cust.firstName} {cust.middleName} {cust.lastName}
                         </div>
@@ -247,11 +247,11 @@ export const CustomersView: React.FC = () => {
                           {branches.find((b) => b.id === cust.branchId)?.name || 'Branch'}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-300">{cust.phonePrimary}</td>
-                      <td className="py-3 px-4 font-mono">
+                      <td role="cell" data-label={t.phoneNumber} className="py-3 px-4 font-mono text-slate-300">{cust.phonePrimary}</td>
+                      <td role="cell" data-label={t.nidaNumber} className="py-3 px-4 font-mono">
                         {cust.nationalIdNumber || <span className="text-slate-500 italic">Not Provided</span>}
                       </td>
-                      <td className="py-3 px-4">
+                      <td role="cell" data-label={language === 'sw' ? 'Hali ya KYC' : 'KYC status'} className="py-3 px-4">
                         {verifiedDoc ? (
                           <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
                             <CheckCircle className="w-3 h-3" />
@@ -268,8 +268,8 @@ export const CustomersView: React.FC = () => {
                           </span>
                         )}
                       </td>
-                      <td className="py-3 px-4 text-slate-300">{cust.businessType || 'General Merchandise'}</td>
-                      <td className="py-3 px-4 text-right">
+                      <td role="cell" data-label={t.businessType} className="py-3 px-4 text-slate-300">{cust.businessType || 'General Merchandise'}</td>
+                      <td role="cell" data-label={t.actions} className="py-3 px-4 text-right">
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -448,7 +448,7 @@ export const CustomersView: React.FC = () => {
 
       {/* Register Customer Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
+        <div className="imara-dialog fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h2 className="text-lg font-bold text-white">{t.newCustomer}</h2>

@@ -260,7 +260,7 @@ export const OfflineSyncView: React.FC = () => {
           </button>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="imara-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={language === 'sw' ? 'Jedwali linaloweza kusogezwa' : 'Scrollable table'}>
           <table className="w-full text-left text-xs text-slate-300">
             <thead className="bg-slate-950/40 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
               <tr>

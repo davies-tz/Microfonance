@@ -242,7 +242,7 @@ export const MobileMoneyView: React.FC = () => {
           <span>{language === 'sw' ? 'Mtiririko wa Kumbukumbu za Webhook' : 'Inbound Provider Webhook Audit Stream'}</span>
           <span className="text-slate-400 font-mono">Immutable Log</span>
         </div>
-        <div className="overflow-x-auto">
+        <div className="imara-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={language === 'sw' ? 'Jedwali linaloweza kusogezwa' : 'Scrollable table'}>
           <table className="w-full text-left text-xs text-slate-300">
             <thead className="bg-slate-950/50 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
               <tr>

@@ -478,7 +478,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onViewAbou
 
       {/* Forgot Password Dialog */}
       {demoMode && isForgotModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-md p-4 animate-in fade-in">
+        <div className="imara-dialog fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-md p-4 animate-in fade-in">
           <div role="dialog" aria-modal="true" aria-label={t.forgotPassword} className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setIsForgotModalOpen(false)}
