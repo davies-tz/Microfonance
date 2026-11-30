@@ -65,7 +65,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ activeTab, set
       {drawerOpen && visibleDrawerItems.length > 0 && (
         <div className="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm md:hidden animate-in fade-in" onClick={() => setDrawerOpen(false)}>
           <div
-            className="absolute bottom-16 inset-x-0 bg-slate-900 border-t border-slate-800 rounded-t-2xl p-4 shadow-2xl max-h-[75vh] overflow-y-auto"
+            className="imara-mobile-drawer absolute inset-x-0 bg-slate-900 border-t border-slate-800 rounded-t-2xl p-4 shadow-2xl max-h-[75vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
@@ -98,7 +98,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ activeTab, set
       )}
 
       {/* Bottom Fixed Navigation Bar */}
-      <nav className="fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 border-t border-slate-800 backdrop-blur-md md:hidden px-2 py-1.5 shadow-lg">
+      <nav className="imara-mobile-nav fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 border-t border-slate-800 backdrop-blur-md md:hidden px-2 py-1.5 shadow-lg">
         <div className="flex items-center justify-around">
           {mainItems.filter((item) => canAccessTab(currentUser?.role, item.id)).map((item) => {
             const isActive = activeTab === item.id;

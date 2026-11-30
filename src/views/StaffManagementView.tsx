@@ -316,29 +316,29 @@ export const StaffManagementView: React.FC = () => {
 
       {/* Staff Table */}
       <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-300">
-            <thead className="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-xs font-semibold tracking-wider">
-              <tr>
-                <th className="px-5 py-3.5">Employee</th>
-                <th className="px-5 py-3.5">Role</th>
-                <th className="px-5 py-3.5">Branch</th>
-                <th className="px-5 py-3.5">Status</th>
-                <th className="px-5 py-3.5">Last Login</th>
-                <th className="px-5 py-3.5 text-right">Actions</th>
+        <div className="imara-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={language === 'sw' ? 'Jedwali linaloweza kusogezwa' : 'Scrollable table'}>
+          <table role="table" className="imara-record-table w-full text-left text-sm text-slate-300">
+            <thead role="rowgroup" className="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-xs font-semibold tracking-wider">
+              <tr role="row">
+                <th role="columnheader" scope="col" className="px-5 py-3.5">Employee</th>
+                <th role="columnheader" scope="col" className="px-5 py-3.5">Role</th>
+                <th role="columnheader" scope="col" className="px-5 py-3.5">Branch</th>
+                <th role="columnheader" scope="col" className="px-5 py-3.5">Status</th>
+                <th role="columnheader" scope="col" className="px-5 py-3.5">Last Login</th>
+                <th role="columnheader" scope="col" className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody role="rowgroup" className="divide-y divide-slate-800">
               {isLoading ? (
-                <tr>
-                  <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                <tr role="row">
+                  <td role="cell" colSpan={6} className="px-5 py-8 text-center text-slate-500">
                     <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-emerald-500" />
                     Loading team members...
                   </td>
                 </tr>
               ) : filteredStaff.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                <tr role="row">
+                  <td role="cell" colSpan={6} className="px-5 py-8 text-center text-slate-500">
                     No staff records found matching your filters.
                   </td>
                 </tr>
@@ -348,8 +348,8 @@ export const StaffManagementView: React.FC = () => {
                   const isStaffActive = staff.status === 'ACTIVE';
 
                   return (
-                    <tr key={staff.id} className="hover:bg-slate-800/40 transition">
-                      <td className="px-5 py-4">
+                    <tr role="row" key={staff.id} className="hover:bg-slate-800/40 transition">
+                      <td role="cell" data-label="Employee" className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-bold flex items-center justify-center text-xs shadow-md">
                             {staff.firstName[0]}
@@ -366,7 +366,7 @@ export const StaffManagementView: React.FC = () => {
                         </div>
                       </td>
 
-                      <td className="px-5 py-4">
+                      <td role="cell" data-label="Role" className="px-5 py-4">
                         <span
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold ${
                             staff.role === 'SUPER_ADMIN' || staff.role === 'HEAD_OFFICE_MANAGER'
@@ -385,14 +385,14 @@ export const StaffManagementView: React.FC = () => {
                         </span>
                       </td>
 
-                      <td className="px-5 py-4 text-xs font-medium text-slate-300">
+                      <td role="cell" data-label="Branch" className="px-5 py-4 text-xs font-medium text-slate-300">
                         <div className="flex items-center gap-1.5">
                           <Building2 className="w-3.5 h-3.5 text-slate-500" />
                           <span>{branchObj ? branchObj.name : staff.branchId}</span>
                         </div>
                       </td>
 
-                      <td className="px-5 py-4">
+                      <td role="cell" data-label="Status" className="px-5 py-4">
                         <span
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
                             isStaffActive
@@ -409,11 +409,11 @@ export const StaffManagementView: React.FC = () => {
                         </span>
                       </td>
 
-                      <td className="px-5 py-4 text-xs text-slate-400">
+                      <td role="cell" data-label="Last login" className="px-5 py-4 text-xs text-slate-400">
                         {staff.lastLoginAt ? formatDateLocale(String(staff.lastLoginAt), language) : 'Never'}
                       </td>
 
-                      <td className="px-5 py-4 text-right">
+                      <td role="cell" data-label="Actions" className="px-5 py-4 text-right">
                         <div className="inline-flex items-center gap-1.5">
                           {/* View Profile */}
                           <button
@@ -468,7 +468,7 @@ export const StaffManagementView: React.FC = () => {
 
       {/* Create Employee Modal */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div className="imara-dialog fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
           <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 text-left">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div className="flex items-center gap-2">
@@ -608,7 +608,7 @@ export const StaffManagementView: React.FC = () => {
 
       {/* Employee Profile Drawer / Modal */}
       {isProfileModalOpen && selectedEmployee && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div className="imara-dialog fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 text-left">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div className="flex items-center gap-3">

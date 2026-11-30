@@ -194,15 +194,117 @@ button:disabled { cursor: not-allowed; }
 .imara-light th { white-space: nowrap; }
 .imara-light input::placeholder, .imara-login input::placeholder { color: #5d718a; }
 
+/* Long tables and dialogs keep their scroll area inside the workspace. */
+.imara-table-scroll {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+.imara-dialog {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.imara-dialog > div {
+  min-width: 0;
+  max-height: min(90dvh, calc(100dvh - 32px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
 @media (max-width: 767px) {
+  .imara-workspace { --mobile-nav-height: calc(60px + env(safe-area-inset-bottom)); }
   .imara-sidebar { display: none; }
-  .imara-login { grid-template-columns: 1fr; }
-  .imara-login-story { padding: 20px; }
-  .imara-login-message { padding-top: 32px; padding-bottom: 12px; }
-  .imara-login-message h2 { max-width: 440px; }
-  .imara-login-main { padding: 16px 20px 30px; }
-  .imara-login-form { padding: 15px 0; }
-  .imara-topbar { flex-wrap: wrap; }
-  .imara-topbar-tools { flex-wrap: wrap; }
-  .imara-branch select { max-width: 108px; }
+  .imara-content {
+    scrollbar-gutter: auto;
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    padding-bottom: calc(var(--mobile-nav-height) + 16px);
+    overflow-wrap: anywhere;
+  }
+  .imara-topbar {
+    display: grid;
+    gap: 6px;
+    flex-shrink: 0;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+  .imara-brand, .imara-login-brand { white-space: normal; }
+  .imara-topbar-tools { gap: 5px; min-width: 0; }
+  .imara-topbar-tools .imara-tool { min-height: 42px; flex: none; padding-inline: 8px; }
+  .imara-topbar-tools .imara-branch { flex: 1 1 0; min-width: 0; justify-content: flex-start; }
+  .imara-branch svg { flex: none; }
+  .imara-branch select { width: 100%; min-width: 0; max-width: none; text-overflow: ellipsis; }
+  .imara-connection { padding: 3px; flex: none; }
+  .imara-mobile-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .imara-mobile-drawer { bottom: var(--mobile-nav-height); max-height: calc(100dvh - var(--mobile-nav-height) - 16px); }
+  .imara-mobile-nav button { padding-inline: 6px; min-width: 0; }
+  .imara-content .imara-button { min-height: 44px; }
+  .imara-dashboard-intro > :last-child { width: 100%; }
+  .imara-dashboard-intro button { flex: 1 1 130px; }
+
+  .imara-login { grid-template-columns: minmax(0, 1fr); }
+  .imara-login-story { min-height: auto; padding: max(16px, env(safe-area-inset-top)) 16px 17px; }
+  .imara-login-message { padding-top: 20px; }
+  .imara-login-message h2 { font-size: clamp(24px, 6vw, 38px); max-width: 460px; }
+  .imara-login-message p { margin-top: 6px; font-size: 13px; line-height: 1.4; }
+  .imara-login-main { padding: 12px 16px max(24px, env(safe-area-inset-bottom)); }
+  .imara-login-form { padding: 12px 0 20px; }
+
+  .imara-dialog {
+    align-items: flex-end;
+    padding: 8px 0 0;
+  }
+  .imara-dialog > div {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - max(8px, env(safe-area-inset-top)));
+    border-radius: 16px 16px 0 0;
+    padding: 16px 14px max(16px, env(safe-area-inset-bottom));
+  }
+  .imara-dialog form :is(input:not([type=checkbox], [type=radio]), select, textarea),
+  .imara-login-form :is(input:not([type=checkbox]), select, textarea),
+  .imara-content form :is(input:not([type=checkbox], [type=radio]), select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .imara-dialog form .grid > * { min-width: 0; }
+  .imara-dialog form button { min-height: 44px; }
+  .imara-table-scroll table { min-width: max-content; overflow-wrap: normal; }
+  .imara-table-scroll td { max-width: 280px; overflow-wrap: anywhere; }
+  .imara-table-scroll .imara-record-table {
+    display: block;
+    min-width: 0;
+  }
+  .imara-record-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .imara-record-table :is(tbody, tr, td) { display: block; }
+  .imara-record-table tbody tr { padding: 8px 12px; }
+  .imara-record-table td[data-label] {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 10px;
+    max-width: none;
+    padding: 6px 0;
+    text-align: left;
+  }
+  .imara-record-table td[data-label]::before {
+    content: attr(data-label);
+    color: #52647d;
+    font: 600 12px/1.4 Inter, "Segoe UI", sans-serif;
+  }
+  .imara-record-table td[data-label] > * { min-width: 0; }
+  .imara-record-table td[data-label] > :nth-child(n + 2) { grid-column: 2; }
+  .imara-record-table td[data-label] button { min-height: 40px; }
+
+}
+
+@media (max-width: 480px) {
+  .imara-dialog form :is(.grid-cols-2, .grid-cols-3) { grid-template-columns: minmax(0, 1fr); }
 }
